@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediMaster Pro - Davidson & Harrison Medical Quiz Bank</title>
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent1: #4ECDC4;
+            --accent2: #FFA07A;
+            --accent3: #98D8C8;
+            --accent4: #F7DC6F;
+            --accent5: #FF6B6B;
+            --accent6: #4D96FF;
+            --accent7: #FFD93D;
+            --accent8: #6BCB77;
+            --gradient1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --gradient6: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            --gradient7: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --gradient8: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            --gradient9: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --gradient10: linear-gradient(135deg, #ff0844 0%, #ffb199 100%);
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-md: 0 5px 20px rgba(0,0,0,0.15);
+            --shadow-lg: 0 10px 30px rgba(0,0,0,0.2);
+            --shadow-xl: 0 15px 40px rgba(0,0,0,0.25);
+            --border-radius-sm: 10px;
+            --border-radius-md: 15px;
+            --border-radius-lg: 20px;
+            --border-radius-xl: 25px;
+            --transition-fast: 0.2s;
+            --transition-normal: 0.3s;
+            --transition-slow: 0.5s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(108, 99, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 101, 132, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(78, 205, 196, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .header {
+            background: var(--gradient1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: logoPulse 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all var(--transition-normal);
+            font-weight: 500;
+            cursor: pointer;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .welcome-banner {
+            background: var(--gradient3);
+            color: white;
+            padding: 2.5rem;
+            border-radius: var(--border-radius-lg);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            animation: fadeIn 1s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            right: -50%;
+            bottom: -50%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .welcome-banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-banner p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            border-radius: var(--border-radius-md);
+            color: white;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .stat-card:nth-child(1) { background: var(--gradient2); }
+        .stat-card:nth-child(2) { background: var(--gradient3); }
+        .stat-card:nth-child(3) { background: var(--gradient4); }
+        .stat-card:nth-child(4) { background: var(--gradient5); }
+        .stat-card:nth-child(5) { background: var(--gradient6); }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-section {
+            margin-bottom: 2.5rem;
+            animation: slideIn 0.6s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #6C63FF;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            position: relative;
+        }
+
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient2);
+            animation: lineGrow 2s infinite;
+        }
+
+        @keyframes lineGrow {
+            0%, 100% { width: 50px; }
+            50% { width: 100px; }
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .subject-card {
+            padding: 1.5rem;
+            border-radius: var(--border-radius-md);
+            background: white;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+            border-left: 5px solid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 50%, rgba(255,255,255,0.1));
+            pointer-events: none;
+            transition: all var(--transition-normal);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .subject-card:hover::before {
+            background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.2));
+        }
+
+        .subject-card.active {
+            background: var(--gradient1);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .subject-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subject-card .question-count {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quiz-container {
+            background: white;
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-container.active {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+
+        .quiz-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient1);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .quiz-info {
+            flex: 1;
+        }
+
+        .question-number {
+            font-size: 1.3rem;
+            color: #6C63FF;
+            font-weight: bold;
+        }
+
+        .subject-name {
+            color: #666;
+            margin-top: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .timer {
+            background: var(--gradient2);
+            color: white;
+            padding: 0.7rem 1.2rem;
+            border-radius: 25px;
+            font-weight: bold;
+            min-width: 80px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-normal);
+        }
+
+        .timer.warning {
+            background: var(--gradient10);
+            animation: timerPulse 1s infinite;
+        }
+
+        @keyframes timerPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-weight: 500;
+            line-height: 1.6;
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: var(--border-radius-sm);
+            border-left: 4px solid #6C63FF;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            display: flex;
+            align-items: flex-start;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 70%, rgba(108, 99, 255, 0.05));
+            pointer-events: none;
+        }
+
+        .option:hover {
+            background: #f5f5f5;
+            border-color: #6C63FF;
+            transform: translateX(10px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .option.selected {
+            background: #e8e6ff;
+            border-color: #6C63FF;
+            box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            animation: correctPulse 0.5s;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+            animation: incorrectShake 0.5s;
+        }
+
+        @keyframes correctPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @keyframes incorrectShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .option-label {
+            font-weight: bold;
+            margin-right: 1rem;
+            color: #6C63FF;
+            min-width: 25px;
+            font-size: 1.1rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius-xl);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            color: white;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-primary { background: var(--gradient1); }
+        .btn-secondary { background: var(--gradient3); }
+        .btn-success { background: var(--gradient4); }
+        .btn-danger { background: var(--gradient2); }
+        .btn-warning { background: var(--gradient5); }
+        .btn-info { background: var(--gradient6); }
+
+        .explanation {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: var(--border-radius-sm);
+            border-left: 4px solid #6C63FF;
+            display: none;
+            line-height: 1.6;
+            animation: slideIn 0.3s;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        .reference {
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 5px;
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient1);
+            border-radius: 5px;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid #6C63FF;
+            background: white;
+            color: #6C63FF;
+            border-radius: var(--border-radius-xl);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #6C63FF;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .loading-spinner {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 9999;
+        }
+
+        .loading-spinner.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #6C63FF;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .stats-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .quiz-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .welcome-banner h1 {
+                font-size: 1.8rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .subject-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 0 0.5rem;
+            }
+            
+            .quiz-container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner"></div>
+    </div>
+
+    <header class="header">
+        <div class="logo" onclick="scrollToTop()">📚 MediMaster Pro</div>
+        <nav class="nav-links">
+            <a class="nav-link" onclick="scrollToSection('cardiology')">❤️ Cardiology</a>
+            <a class="nav-link" onclick="scrollToSection('respiratory')">🫁 Respiratory</a>
+            <a class="nav-link" onclick="scrollToSection('gastroenterology')">🍽️ Gastro</a>
+            <a class="nav-link" onclick="scrollToSection('neurology')">🧠 Neurology</a>
+            <a class="nav-link" onclick="scrollToSection('endocrinology')">⚡ Endocrine</a>
+            <a class="nav-link" onclick="scrollToSection('hematology')">🩸 Hematology</a>
+            <a class="nav-link" onclick="scrollToSection('nephrology')">💧 Nephrology</a>
+            <a class="nav-link" onclick="scrollToSection('infectious')">🦠 Infectious</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="welcome-banner">
+            <h1>🩺 Davidson & Harrison Medical Quiz Bank</h1>
+            <p>1000+ Practice Questions from the World's Leading Medical Textbooks</p>
+        </div>
+
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-value">1000+</div>
+                <div class="stat-label">Total Questions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="attempted">0</div>
+                <div class="stat-label">Attempted</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="correct">0</div>
+                <div class="stat-label">Correct</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="accuracy">0%</div>
+                <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="currentScore">0</div>
+                <div class="stat-label">Current Score</div>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterSubjects('all')">All Subjects</button>
+            <button class="filter-btn" onclick="filterSubjects('clinical')">Clinical Medicine</button>
+            <button class="filter-btn" onclick="filterSubjects('basic')">Basic Sciences</button>
+            <button class="filter-btn" onclick="filterSubjects('emergency')">Emergency Medicine</button>
+            <button class="filter-btn" onclick="filterSubjects('diagnostic')">Diagnostics</button>
+        </div>
+
+        <!-- Cardiology Section -->
+        <div class="category-section" id="cardiology">
+            <div class="category-title">❤️ Cardiology</div>
+            <div class="subject-grid">
+                <div class="subject-card" data-subject="cardiology_basic" data-category="basic" style="border-color: #FF6584;">
+                    <h3>🫀 Basic Cardiology</h3>
+                    <p class="question-count">50 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="cardiology_clinical" data-category="clinical" style="border-color: #4ECDC4;">
+                    <h3>💓 Clinical Cardiology</h3>
+                    <p class="question-count">50 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="ecg" data-category="diagnostic" style="border-color: #FFA07A;">
+                    <h3>📊 ECG Interpretation</h3>
+                    <p class="question-count">30 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="heart_failure" data-category="clinical" style="border-color: #FF6B6B;">
+                    <h3>❤️‍🩹 Heart Failure</h3>
+                    <p class="question-count">30 Questions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Respiratory Section -->
+        <div class="category-section" id="respiratory">
+            <div class="category-title">🫁 Respiratory Medicine</div>
+            <div class="subject-grid">
+                <div class="subject-card" data-subject="respiratory_basic" data-category="basic" style="border-color: #98D8C8;">
+                    <h3>🫁 Basic Respiratory</h3>
+                    <p class="question-count">40 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="respiratory_clinical" data-category="clinical" style="border-color: #F7DC6F;">
+                    <h3>😤 Clinical Respiratory</h3>
+                    <p class="question-count">40 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="asthma_copd" data-category="clinical" style="border-color: #4D96FF;">
+                    <h3>💨 Asthma & COPD</h3>
+                    <p class="question-count">30 Questions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gastroenterology Section -->
+        <div class="category-section" id="gastroenterology">
+            <div class="category-title">🍽️ Gastroenterology</div>
+            <div class="subject-grid">
+                <div class="subject-card" data-subject="gastro_basic" data-category="basic" style="border-color: #6C63FF;">
+                    <h3>🍽️ Basic Gastroenterology</h3>
+                    <p class="question-count">40 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="gastro_clinical" data-category="clinical" style="border-color: #FF6B6B;">
+                    <h3>🏥 Clinical Gastroenterology</h3>
+                    <p class="question-count">40 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="hepatology" data-category="clinical" style="border-color: #4D96FF;">
+                    <h3>🫸 Hepatology</h3>
+                    <p class="question-count">30 Questions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Neurology Section -->
+        <div class="category-section" id="neurology">
+            <div class="category-title">🧠 Neurology</div>
+            <div class="subject-grid">
+                <div class="subject-card" data-subject="neurology_basic" data-category="basic" style="border-color: #FF6584;">
+                    <h3>🧠 Basic Neurology</h3>
+                    <p class="question-count">40 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="neurology_clinical" data-category="clinical" style="border-color: #4ECDC4;">
+                    <h3>🏥 Clinical Neurology</h3>
+                    <p class="question-count">40 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="stroke" data-category="emergency" style="border-color: #FFA07A;">
+                    <h3>🚨 Stroke Medicine</h3>
+                    <p class="question-count">20 Questions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Endocrinology Section -->
+        <div class="category-section" id="endocrinology">
+            <div class="category-title">⚡ Endocrinology</div>
+            <div class="subject-grid">
+                <div class="subject-card" data-subject="endocrine_basic" data-category="basic" style="border-color: #98D8C8;">
+                    <h3>⚡ Basic Endocrinology</h3>
+                    <p class="question-count">30 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="diabetes" data-category="clinical" style="border-color: #F7DC6F;">
+                    <h3>🩸 Diabetes Mellitus</h3>
+                    <p class="question-count">30 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="thyroid" data-category="clinical" style="border-color: #6C63FF;">
+                    <h3>🦋 Thyroid Disorders</h3>
+                    <p class="question-count">20 Questions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hematology Section -->
+        <div class="category-section" id="hematology">
+            <div class="category-title">🩸 Hematology</div>
+            <div class="subject-grid">
+                <div class="subject-card" data-subject="hematology_basic" data-category="basic" style="border-color: #FF6B6B;">
+                    <h3>🩸 Basic Hematology</h3>
+                    <p class="question-count">30 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="anemia" data-category="clinical" style="border-color: #4D96FF;">
+                    <h3>🩸 Anemia & Disorders</h3>
+                    <p class="question-count">30 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="coagulation" data-category="clinical" style="border-color: #FF6584;">
+                    <h3>🧬 Coagulation Disorders</h3>
+                    <p class="question-count">20 Questions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nephrology Section -->
+        <div class="category-section" id="nephrology">
+            <div class="category-title">💧 Nephrology</div>
+            <div class="subject-grid">
+                <div class="subject-card" data-subject="nephrology_basic" data-category="basic" style="border-color: #4ECDC4;">
+                    <h3>💧 Basic Nephrology</h3>
+                    <p class="question-count">30 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="kidney_disease" data-category="clinical" style="border-color: #FFA07A;">
+                    <h3>🫘 Kidney Diseases</h3>
+                    <p class="question-count">30 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="electrolytes" data-category="emergency" style="border-color: #98D8C8;">
+                    <h3>⚡ Fluids & Electrolytes</h3>
+                    <p class="question-count">20 Questions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Infectious Diseases Section -->
+        <div class="category-section" id="infectious">
+            <div class="category-title">🦠 Infectious Diseases</div>
+            <div class="subject-grid">
+                <div class="subject-card" data-subject="infectious_basic" data-category="basic" style="border-color: #F7DC6F;">
+                    <h3>🦠 Basic Infectious Diseases</h3>
+                    <p class="question-count">30 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="antibiotics" data-category="clinical" style="border-color: #6C63FF;">
+                    <h3>💊 Antimicrobial Therapy</h3>
+                    <p class="question-count">20 Questions</p>
+                </div>
+                <div class="subject-card" data-subject="tropical" data-category="clinical" style="border-color: #FF6B6B;">
+                    <h3>🌍 Tropical Medicine</h3>
+                    <p class="question-count">20 Questions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Container -->
+        <div class="quiz-container" id="quizContainer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <div class="question-number" id="questionNumber">Question 1 of 10</div>
+                    <div class="subject-name" id="subjectName"></div>
+                </div>
+                <div class="timer" id="timer">⏱️ 90s</div>
+            </div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+            <div class="explanation" id="explanation"></div>
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="previousQuestion()">← Previous</button>
+                <button class="btn btn-primary" onclick="checkAnswer()">✓ Check Answer</button>
+                <button class="btn btn-success" onclick="nextQuestion()">Next →</button>
+                <button class="btn btn-warning" onclick="skipQuestion()">⏭ Skip</button>
+                <button class="btn btn-danger" onclick="resetQuiz()">🔄 Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive question bank based on Davidson's and Harrison's textbooks
+        const questionBank = {};
+        
+        // Function to generate comprehensive questions for each topic
+        function generateQuestions() {
+            const topics = [
+                'cardiology_basic', 'cardiology_clinical', 'ecg', 'heart_failure',
+                'respiratory_basic', 'respiratory_clinical', 'asthma_copd',
+                'gastro_basic', 'gastro_clinical', 'hepatology',
+                'neurology_basic', 'neurology_clinical', 'stroke',
+                'endocrine_basic', 'diabetes', 'thyroid',
+                'hematology_basic', 'anemia', 'coagulation',
+                'nephrology_basic', 'kidney_disease', 'electrolytes',
+                'infectious_basic', 'antibiotics', 'tropical'
+            ];
+            
+            topics.forEach(topic => {
+                questionBank[topic] = [];
+            });
+            
+            // Cardiology Basic Questions (50 questions)
+            const cardiologyBasicQuestions = [
+                "A patient presents with crushing chest pain radiating to the left arm. ECG shows ST elevation in leads II, III, and
