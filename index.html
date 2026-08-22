@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediQuiz Pro - Medical Practice Questions</title>
+    <style>
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --accent1: #4ECDC4;
+            --accent2: #FFA07A;
+            --accent3: #98D8C8;
+            --accent4: #F7DC6F;
+            --gradient1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: var(--gradient1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: logoPulse 2s infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+        }
+
+        .stat-card:nth-child(1) { background: var(--gradient2); }
+        .stat-card:nth-child(2) { background: var(--gradient3); }
+        .stat-card:nth-child(3) { background: var(--gradient4); }
+        .stat-card:nth-child(4) { background: var(--gradient5); }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .subject-card {
+            padding: 1.5rem;
+            border-radius: 15px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .subject-card.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .quiz-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .quiz-container.active {
+            display: block;
+            animation: slideIn 0.5s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-number {
+            font-size: 1.2rem;
+            color: #6C63FF;
+            font-weight: bold;
+        }
+
+        .timer {
+            background: var(--gradient2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .options {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background: #f5f5f5;
+            border-color: #6C63FF;
+        }
+
+        .option.selected {
+            background: #e8e6ff;
+            border-color: #6C63FF;
+        }
+
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+
+        .option-label {
+            font-weight: bold;
+            margin-right: 1rem;
+            color: #6C63FF;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary {
+            background: var(--gradient1);
+        }
+
+        .btn-secondary {
+            background: var(--gradient3);
+        }
+
+        .btn-success {
+            background: var(--gradient4);
+        }
+
+        .btn-danger {
+            background: var(--gradient2);
+        }
+
+        .explanation {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #6C63FF;
+            display: none;
+        }
+
+        .explanation.show {
+            display: block;
+            animation: slideIn 0.3s;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient1);
+            border-radius: 5px;
+            transition: width 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .stats-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">🩺 MediQuiz Pro</div>
+        <nav class="nav-links">
+            <a href="#" class="nav-link">Home</a>
+            <a href="#" class="nav-link">Practice</a>
+            <a href="#" class="nav-link">Mock Tests</a>
+            <a href="#" class="nav-link">Performance</a>
+            <a href="#" class="nav-link">Profile</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-value" id="totalQuestions">0</div>
+                <div>Total Questions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="attempted">0</div>
+                <div>Attempted</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="correct">0</div>
+                <div>Correct</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="accuracy">0%</div>
+                <div>Accuracy</div>
+            </div>
+        </div>
+
+        <h2 style="margin-bottom: 1rem; color: #333;">Select Subject:</h2>
+        <div class="subject-grid">
+            <div class="subject-card" data-subject="anatomy" style="border-color: #FF6584;">
+                <h3>🦴 Anatomy</h3>
+                <p>Human body structure</p>
+            </div>
+            <div class="subject-card" data-subject="physiology" style="border-color: #4ECDC4;">
+                <h3>❤️ Physiology</h3>
+                <p>Body functions</p>
+            </div>
+            <div class="subject-card" data-subject="biochemistry" style="border-color: #FFA07A;">
+                <h3>🧬 Biochemistry</h3>
+                <p>Chemical processes</p>
+            </div>
+            <div class="subject-card" data-subject="pathology" style="border-color: #98D8C8;">
+                <h3>🔬 Pathology</h3>
+                <p>Disease mechanisms</p>
+            </div>
+            <div class="subject-card" data-subject="pharmacology" style="border-color: #F7DC6F;">
+                <h3>💊 Pharmacology</h3>
+                <p>Drug actions</p>
+            </div>
+            <div class="subject-card" data-subject="microbiology" style="border-color: #6C63FF;">
+                <h3>🦠 Microbiology</h3>
+                <p>Microorganisms</p>
+            </div>
+        </div>
+
+        <div class="quiz-container" id="quizContainer">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+            <div class="question-header">
+                <div class="question-number" id="questionNumber">Question 1 of 10</div>
+                <div class="timer" id="timer">⏱️ 60s</div>
+            </div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options" id="optionsContainer"></div>
+            <div class="explanation" id="explanation"></div>
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="previousQuestion()">← Previous</button>
+                <button class="btn btn-primary" onclick="checkAnswer()">Check Answer</button>
+                <button class="btn btn-success" onclick="nextQuestion()">Next →</button>
+                <button class="btn btn-danger" onclick="resetQuiz()">Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Question bank from open medical education resources
+        const questionBank = {
+            anatomy: [
+                {
+                    question: "Which bone is the longest in the human body?",
+                    options: ["Tibia", "Femur", "Humerus", "Fibula"],
+                    correct: 1,
+                    explanation: "The femur (thigh bone) is the longest and strongest bone in the human body."
+                },
+                {
+                    question: "How many cervical vertebrae are present in the human spine?",
+                    options: ["5", "7", "12", "4"],
+                    correct: 1,
+                    explanation: "The human spine has 7 cervical vertebrae, 12 thoracic, 5 lumbar, 5 sacral, and 4 coccygeal vertebrae."
+                },
+                {
+                    question: "Which cranial nerve is responsible for the sense of smell?",
+                    options: ["Optic nerve", "Trigeminal nerve", "Olfactory nerve", "Facial nerve"],
+                    correct: 2,
+                    explanation: "The olfactory nerve (CN I) is responsible for the sense of smell."
+                },
+                {
+                    question: "What is the largest organ in the human body?",
+                    options: ["Liver", "Brain", "Skin", "Lungs"],
+                    correct: 2,
+                    explanation: "The skin is the largest organ of the human body, covering approximately 2 square meters."
+                },
+                {
+                    question: "Which heart chamber has the thickest muscular wall?",
+                    options: ["Right atrium", "Right ventricle", "Left atrium", "Left ventricle"],
+                    correct: 3,
+                    explanation: "The left ventricle has the thickest wall as it pumps blood to the entire body."
+                },
+                {
+                    question: "How many pairs of ribs are in the human body?",
+                    options: ["10", "12", "14", "8"],
+                    correct: 1,
+                    explanation: "The human body has 12 pairs of ribs, making 24 ribs in total."
+                },
+                {
+                    question: "Which is the only movable bone in the skull?",
+                    options: ["Maxilla", "Mandible", "Zygomatic", "Nasal"],
+                    correct: 1,
+                    explanation: "The mandible (lower jaw) is the only movable bone in the skull."
+                },
+                {
+                    question: "What is the functional unit of the kidney?",
+                    options: ["Neuron", "Nephron", "Alveoli", "Glomerulus"],
+                    correct: 1,
+                    explanation: "The nephron is the functional unit of the kidney responsible for filtration."
+                }
+            ],
+            physiology: [
+                {
+                    question: "What is the normal resting heart rate for adults?",
+                    options: ["40-50 bpm", "60-100 bpm", "100-150 bpm", "30-40 bpm"],
+                    correct: 1,
+                    explanation: "Normal resting heart rate for adults ranges from 60 to 100 beats per minute."
+                },
+                {
+                    question: "Which hormone regulates blood sugar levels?",
+                    options: ["Thyroxine", "Insulin", "Adrenaline", "Cortisol"],
+                    correct: 1,
+                    explanation: "Insulin, produced by the pancreas, regulates blood glucose levels."
+                },
+                {
+                    question: "What is the normal blood pH range?",
+                    options: ["6.8-7.0", "7.35-7.45", "7.5-7.8", "6.0-6.5"],
+                    correct: 1,
+                    explanation: "Normal blood pH is maintained between 7.35 and 7.45."
+                },
+                {
+                    question: "Which part of the brain controls breathing?",
+                    options: ["Cerebellum", "Medulla oblongata", "Hypothalamus", "Cerebrum"],
+                    correct: 1,
+                    explanation: "The medulla oblongata contains the respiratory center that controls breathing."
+                },
+                {
+                    question: "What is the average blood volume in an adult human?",
+                    options: ["2-3 liters", "5-6 liters", "8-10 liters", "1-2 liters"],
+                    correct: 1,
+                    explanation: "An average adult has about 5-6 liters of blood."
+                },
+                {
+                    question: "Which enzyme begins protein digestion in the stomach?",
+                    options: ["Amylase", "Lipase", "Pepsin", "Trypsin"],
+                    correct: 2,
+                    explanation: "Pepsin is the main enzyme for protein digestion in the stomach."
+                }
+            ],
+            biochemistry: [
+                {
+                    question: "What is the basic unit of proteins?",
+                    options: ["Glucose", "Amino acids", "Fatty acids", "Nucleotides"],
+                    correct: 1,
+                    explanation: "Proteins are made up of amino acids linked by peptide bonds."
+                },
+                {
+                    question: "Which molecule is the universal energy currency of cells?",
+                    options: ["DNA", "RNA", "ATP", "NADH"],
+                    correct: 2,
+                    explanation: "ATP (Adenosine Triphosphate) is the universal energy currency of cells."
+                },
+                {
+                    question: "What is the storage form of glucose in animals?",
+                    options: ["Starch", "Cellulose", "Glycogen", "Sucrose"],
+                    correct: 2,
+                    explanation: "Glycogen is the storage form of glucose in animals, stored in liver and muscles."
+                },
+                {
+                    question: "Which vitamin is essential for blood clotting?",
+                    options: ["Vitamin A", "Vitamin K", "Vitamin D", "Vitamin E"],
+                    correct: 1,
+                    explanation: "Vitamin K is essential for the synthesis of clotting factors."
+                }
+            ],
+            pathology: [
+                {
+                    question: "What is the most common type of cancer worldwide?",
+                    options: ["Breast cancer", "Lung cancer", "Colon cancer", "Prostate cancer"],
+                    correct: 1,
+                    explanation: "Lung cancer is the most common cancer worldwide with the highest mortality."
+                },
+                {
+                    question: "Which type of hypersensitivity reaction is anaphylaxis?",
+                    options: ["Type I", "Type II", "Type III", "Type IV"],
+                    correct: 0,
+                    explanation: "Anaphylaxis is a Type I hypersensitivity reaction mediated by IgE."
+                },
+                {
+                    question: "What is the hallmark of acute inflammation?",
+                    options: ["Fibrosis", "Neutrophil infiltration", "Granuloma", "Caseation"],
+                    correct: 1,
+                    explanation: "Neutrophil infiltration is the hallmark of acute inflammation."
+                },
+                {
+                    question: "Which gene is commonly mutated in breast cancer?",
+                    options: ["p53", "BRCA1", "RAS", "MYC"],
+                    correct: 1,
+                    explanation: "BRCA1 gene mutations are associated with increased breast cancer risk."
+                }
+            ],
+            pharmacology: [
+                {
+                    question: "What is the mechanism of action of aspirin?",
+                    options: ["COX inhibition", "Beta-blockade", "Calcium channel block", "ACE inhibition"],
+                    correct: 0,
+                    explanation: "Aspirin inhibits cyclooxygenase (COX) enzymes, reducing prostaglandin synthesis."
+                },
+                {
+                    question: "Which drug is used as first-line treatment for anaphylaxis?",
+                    options: ["Epinephrine", "Diphenhydramine", "Corticosteroids", "Albuterol"],
+                    correct: 0,
+                    explanation: "Epinephrine is the first-line treatment for anaphylaxis."
+                },
+                {
+                    question: "What is the antidote for heparin overdose?",
+                    options: ["Vitamin K", "Protamine sulfate", "Naloxone", "Flumazenil"],
+                    correct: 1,
+                    explanation: "Protamine sulfate is the antidote for heparin overdose."
+                },
+                {
+                    question: "Which antibiotic class includes penicillin?",
+                    options: ["Macrolides", "Beta-lactams", "Tetracyclines", "Aminoglycosides"],
+                    correct: 1,
+                    explanation: "Penicillin belongs to the beta-lactam class of antibiotics."
+                }
+            ],
+            microbiology: [
+                {
+                    question: "Which bacterium causes tuberculosis?",
+                    options: ["Streptococcus pneumoniae", "Mycobacterium tuberculosis", "E. coli", "Staphylococcus aureus"],
+                    correct: 1,
+                    explanation: "Mycobacterium tuberculosis is the causative agent of tuberculosis."
+                },
+                {
+                    question: "What type of organism is HIV?",
+                    options: ["Bacteria", "Fungus", "Virus", "Parasite"],
+                    correct: 2,
+                    explanation: "HIV (Human Immunodeficiency Virus) is a retrovirus."
+                },
+                {
+                    question: "Which organism causes malaria?",
+                    options: ["Plasmodium", "Trypanosoma", "Leishmania", "Giardia"],
+                    correct: 0,
+                    explanation: "Malaria is caused by Plasmodium species transmitted by mosquitoes."
+                },
+                {
+                    question: "What is the most common cause of urinary tract infections?",
+                    options: ["Staphylococcus", "E. coli", "Pseudomonas", "Klebsiella"],
+                    correct: 1,
+                    explanation: "E. coli is the most common cause of urinary tract infections."
+                }
+            ]
+        };
+
+        let currentSubject = null;
+        let currentQuestionIndex = 0;
+        let selectedAnswer = null;
+        let answers = [];
+        let timerInterval = null;
+        let timeLeft = 60;
+        let totalAttempted = 0;
+        let totalCorrect = 0;
+
+        // Initialize statistics
+        function updateStats() {
+            const totalQuestions = Object.values(questionBank).reduce((sum, arr) => sum + arr.length, 0);
+            document.getElementById('totalQuestions').textContent = totalQuestions;
+            document.getElementById('attempted').textContent = totalAttempted;
+            document.getElementById('correct').textContent = totalCorrect;
+            const accuracy = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+        }
+
+        // Subject selection
+        document.querySelectorAll('.subject-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.subject-card').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                currentSubject = this.dataset.subject;
+                startQuiz();
+            });
+        });
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            answers = new Array(questionBank[currentSubject].length).fill(null);
+            document.getElementById('quizContainer').classList.add('active');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (!currentSubject) return;
+            
+            const questions = questionBank[currentSubject];
+            const question = questions[currentQuestionIndex];
+            
+            document.getElementById('questionNumber').textContent = 
+                `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+            document.getElementById('questionText').textContent = question.question;
+            
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            const labels = ['A', 'B', 'C', 'D', 'E', 'F'];
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = `
+                    <span class="option-label">${labels[index]}</span>
+                    <span>${option}</span>
+                `;
+                optionDiv.addEventListener('click', () => selectOption(index));
+                
+                if (answers[currentQuestionIndex] !== null) {
+                    if (index === question.correct) {
+                        optionDiv.classList.add('correct');
+                    }
+                    if (index === answers[currentQuestionIndex] && index !== question.correct) {
+                        optionDiv.classList.add('incorrect');
+                    }
+                }
+                
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            const explanation = document.getElementById('explanation');
+            explanation.classList.remove('show');
+            explanation.innerHTML = '';
+            
+            if (answers[currentQuestionIndex] !== null) {
+                showExplanation();
+            }
+            
+            resetTimer();
+        }
+
+        function selectOption(index) {
+            if (answers[currentQuestionIndex] !== null) return;
+            
+            selectedAnswer = index;
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                opt.classList.remove('selected');
+                if (i === index) {
+                    opt.classList.add('selected');
+                }
+            });
+        }
+
+        function checkAnswer() {
+            if (selectedAnswer === null) {
+                alert('Please select an answer first!');
+                return;
+            }
+            
+            const question = questionBank[currentSubject][currentQuestionIndex];
+            answers[currentQuestionIndex] = selectedAnswer;
+            totalAttempted++;
+            
+            if (selectedAnswer === question.correct) {
+                totalCorrect++;
+            }
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((opt, i) => {
+                if (i === question.correct) {
+                    opt.classList.add('correct');
+                }
+                if (i === selectedAnswer && i !== question.correct) {
+                    opt.classList.add('incorrect');
+                }
+            });
+            
+            showExplanation();
+            updateStats();
+            clearInterval(timerInterval);
+        }
+
+        function showExplanation() {
+            const question = questionBank[currentSubject][currentQuestionIndex];
+            const explanation = document.getElementById('explanation');
+            explanation.innerHTML = `
+                <strong>Explanation:</strong> ${question.explanation}
+            `;
+            explanation.classList.add('show');
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questionBank[currentSubject].length - 1) {
+                currentQuestionIndex++;
+                selectedAnswer = null;
+                loadQuestion();
+            } else {
+                alert('Quiz completed! Check your performance statistics.');
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                selectedAnswer = answers[currentQuestionIndex];
+                loadQuestion();
+            }
+        }
+
+        function resetQuiz() {
+            if (confirm('Are you sure you want to reset this quiz?')) {
+                selectedAnswer = null;
+                answers = new Array(questionBank[currentSubject].length).fill(null);
+                loadQuestion();
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timeLeft = 60;
+            updateTimerDisplay();
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    if (selectedAnswer === null) {
+                        alert('Time is up! Moving to next question.');
+                        nextQuestion();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            document.getElementById('timer').textContent = `⏱️ ${timeLeft}s`;
+            if (timeLeft <= 10) {
+                document.getElementById('timer').style.background = 'linear-gradient(135deg, #ff6b6b 0%, #ff0000 100%)';
+            } else {
+                document.getElementById('timer').style.background = 'var(--gradient2)';
+            }
+        }
+
+        // Initialize
+        updateStats();
+    </script>
+</body>
+</html>
